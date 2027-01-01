@@ -521,6 +521,8 @@ Throughout, "validate the token" means to perform the validation procedure defin
 A recipient first decides, from its own policy for the resource and action requested, whether it uses KYAPay tokens for that request.
 A recipient that does not MAY ignore the `KYAPay-Token` field.
 A recipient that does, on receiving a request that carries one or more KYAPay tokens, processes the tokens of the types it accepts ({{I-D.skyfire-oauth-kyapay-token}}) as follows, and sets aside tokens of other types ({{I-D.skyfire-oauth-kyapay-token}}, Section 4).
+The order of the steps is not significant in cases where
+there are no dependencies between the inputs and outputs of the steps.
 A security intermediary:
 
 1. MUST extract each token as described in {{ConveyingRequests}}.
@@ -1003,6 +1005,7 @@ The authors thank the contributors to the KYAPay Token {{I-D.skyfire-oauth-kyapa
 
 We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Jean Diaconu,
 and
 David Senecal
@@ -1014,6 +1017,10 @@ Bhasker Allam also wrote the text on which {{RuntimeExposure}} is based.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Allow processing steps to be performed in other orders when the result is the same.
 
 -03
 
