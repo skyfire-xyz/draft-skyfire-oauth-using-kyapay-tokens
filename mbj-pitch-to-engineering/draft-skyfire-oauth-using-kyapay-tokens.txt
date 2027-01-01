@@ -1922,13 +1922,18 @@ Acknowledgments
    review experience informed the usage patterns and open issues
    described here.
 
-   We would like to thank Bhasker Allam, Jean Diaconu, and David Senecal
-   for their contributions to the specification.  Bhasker Allam also
-   wrote the text on which Section 8.6 is based.
+   We would like to thank Bhasker Allam, Philippe Dellaert, Jean
+   Diaconu, and David Senecal for their contributions to the
+   specification.  Bhasker Allam also wrote the text on which
+   Section 8.6 is based.
 
 Document History
 
    [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+   -04
+
+   *  Replaced pitch language with engineering language.
 
    -03
 

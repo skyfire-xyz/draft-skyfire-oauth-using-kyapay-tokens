@@ -3447,6 +3447,7 @@ including bot-management, fraud, CIAM, and ATO vendors and merchants --
 whose deployment and review experience informed the usage patterns and open issues described here.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <p id="appendix-A-2">We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Jean Diaconu,
 and
 David Senecal
@@ -3460,96 +3461,102 @@ Bhasker Allam also wrote the text on which <a href="#RuntimeExposure" class="aut
 <a href="#name-document-history" class="section-name selfRef">Document History</a>
       </h2>
 <p id="appendix-B-1">[[ to be removed by the RFC Editor before publication as an RFC ]]<a href="#appendix-B-1" class="pilcrow">¶</a></p>
-<p id="appendix-B-2">-03<a href="#appendix-B-2" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">-04<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B-3.1">
-          <p id="appendix-B-3.1.1">Aligned with KYAPay Token: <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> differ at every other
-Target.<a href="#appendix-B-3.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-3.1.1">Replaced pitch language with engineering language.<a href="#appendix-B-3.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-B-4">-02<a href="#appendix-B-4" class="pilcrow">¶</a></p>
+<p id="appendix-B-4">-03<a href="#appendix-B-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B-5.1">
-          <p id="appendix-B-5.1.1">Updated the traditional bot detection methods in the introduction<a href="#appendix-B-5.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-5.1.1">Aligned with KYAPay Token: <code>hid.id</code>, <code>sub</code> and <code>aid.id</code> differ at every other
+Target.<a href="#appendix-B-5.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.2">
-          <p id="appendix-B-5.2.1">Updated the Bot Managers section and introduce the concept of feedback loop
-to the agent through an error response in case of token assessment failure<a href="#appendix-B-5.2.1" class="pilcrow">¶</a></p>
+      </ul>
+<p id="appendix-B-6">-02<a href="#appendix-B-6" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-B-7.1">
+          <p id="appendix-B-7.1.1">Updated the traditional bot detection methods in the introduction<a href="#appendix-B-7.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.3">
-          <p id="appendix-B-5.3.1">Stated that the principal need not be present at the time of a human-via-agent request.<a href="#appendix-B-5.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.2">
+          <p id="appendix-B-7.2.1">Updated the Bot Managers section and introduce the concept of feedback loop
+to the agent through an error response in case of token assessment failure<a href="#appendix-B-7.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.4">
-          <p id="appendix-B-5.4.1">Made admission depend on the site's policy for the requested action,
-and stated that rate and abuse limits and step-up still apply to admitted requests.<a href="#appendix-B-5.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.3">
+          <p id="appendix-B-7.3.1">Stated that the principal need not be present at the time of a human-via-agent request.<a href="#appendix-B-7.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.5">
-          <p id="appendix-B-5.5.1">Stated that a token is reusable within its validity period and audience,
+        <li class="normal" id="appendix-B-7.4">
+          <p id="appendix-B-7.4.1">Made admission depend on the site's policy for the requested action,
+and stated that rate and abuse limits and step-up still apply to admitted requests.<a href="#appendix-B-7.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-7.5">
+          <p id="appendix-B-7.5.1">Stated that a token is reusable within its validity period and audience,
 and that a repeated <code>jti</code> is not by itself evidence of replay,
-and rewrote the replay considerations to match.<a href="#appendix-B-5.5.1" class="pilcrow">¶</a></p>
+and rewrote the replay considerations to match.<a href="#appendix-B-7.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.6">
-          <p id="appendix-B-5.6.1">Described how a recipient confirms the audience:
+        <li class="normal" id="appendix-B-7.6">
+          <p id="appendix-B-7.6.1">Described how a recipient confirms the audience:
 <code>aud</code> and <code>tsi</code> where it has onboarded to the issuer, <code>tdm</code> otherwise;
-required <code>tdm</code> where the Target is identified by a domain name.<a href="#appendix-B-5.6.1" class="pilcrow">¶</a></p>
+required <code>tdm</code> where the Target is identified by a domain name.<a href="#appendix-B-7.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.7">
-          <p id="appendix-B-5.7.1">Prohibited retrieving key material for an issuer that is not trusted.<a href="#appendix-B-5.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.7">
+          <p id="appendix-B-7.7.1">Prohibited retrieving key material for an issuer that is not trusted.<a href="#appendix-B-7.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.8">
-          <p id="appendix-B-5.8.1">Made BCP 225 a normative reference,
-and let a recipient reject a request carrying more than one token of the same <code>typ</code>.<a href="#appendix-B-5.8.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.8">
+          <p id="appendix-B-7.8.1">Made BCP 225 a normative reference,
+and let a recipient reject a request carrying more than one token of the same <code>typ</code>.<a href="#appendix-B-7.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.9">
-          <p id="appendix-B-5.9.1">Added Token Exposure in the Agent Runtime to the Security Considerations.<a href="#appendix-B-5.9.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.9">
+          <p id="appendix-B-7.9.1">Added Token Exposure in the Agent Runtime to the Security Considerations.<a href="#appendix-B-7.9.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.10">
-          <p id="appendix-B-5.10.1">Added Request Signatures for Proof of Possession: the covered components,
-and verification at the first hop.<a href="#appendix-B-5.10.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.10">
+          <p id="appendix-B-7.10.1">Added Request Signatures for Proof of Possession: the covered components,
+and verification at the first hop.<a href="#appendix-B-7.10.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.11">
-          <p id="appendix-B-5.11.1">Added Attaching Tokens to Requests,
+        <li class="normal" id="appendix-B-7.11">
+          <p id="appendix-B-7.11.1">Added Attaching Tokens to Requests,
 scoped the zero-tech-lift principle to agents that control a request's header fields,
-and added CORS preflight and caching requirements.<a href="#appendix-B-5.11.1" class="pilcrow">¶</a></p>
+and added CORS preflight and caching requirements.<a href="#appendix-B-7.11.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.12">
-          <p id="appendix-B-5.12.1">Described retaining a token for audit or dispute resolution.<a href="#appendix-B-5.12.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.12">
+          <p id="appendix-B-7.12.1">Described retaining a token for audit or dispute resolution.<a href="#appendix-B-7.12.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.13">
-          <p id="appendix-B-5.13.1">Defined <code>KYAPay-Token</code> as a List of Tokens, replacing the ABNF,
-and required a recipient to reject a field that fails to parse.<a href="#appendix-B-5.13.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-B-7.13">
+          <p id="appendix-B-7.13.1">Defined <code>KYAPay-Token</code> as a List of Tokens, replacing the ABNF,
+and required a recipient to reject a field that fails to parse.<a href="#appendix-B-7.13.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.14">
-          <p id="appendix-B-5.14.1">Added the <code>Accept-KYAPay-Token</code> response field, which a recipient <span class="bcp14">MAY</span> send,
+        <li class="normal" id="appendix-B-7.14">
+          <p id="appendix-B-7.14.1">Added the <code>Accept-KYAPay-Token</code> response field, which a recipient <span class="bcp14">MAY</span> send,
 replaced Step-Up Authentication with Responding When a Token Falls Short (over HTTP, 403,
 or 402 for payment, unless the protocol in use specifies its own errors;
 not 401), changed the Bot Managers error examples to match,
 made a recipient decide from its own policy whether it uses tokens for a request and decline,
 within its role, a request whose token fails validation,
-rather than treat it as carrying no token, and added Disclosing Requirements.<a href="#appendix-B-5.14.1" class="pilcrow">¶</a></p>
+rather than treat it as carrying no token, and added Disclosing Requirements.<a href="#appendix-B-7.14.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-5.15">
-          <p id="appendix-B-5.15.1">Used <code>hid.id</code> for account binding at ATO protectors and CIAM systems,
+        <li class="normal" id="appendix-B-7.15">
+          <p id="appendix-B-7.15.1">Used <code>hid.id</code> for account binding at ATO protectors and CIAM systems,
 defined the base claims for hosts with no claims set, made linkage per Target service,
-and added a minimal-disclosure example.<a href="#appendix-B-5.15.1" class="pilcrow">¶</a></p>
+and added a minimal-disclosure example.<a href="#appendix-B-7.15.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-B-6">-01<a href="#appendix-B-6" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-B-7.1">
-          <p id="appendix-B-7.1.1">Rewrote the Introduction to frame agents as an evolution of verified bot traffic.<a href="#appendix-B-7.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-B-7.2">
-          <p id="appendix-B-7.2.1">Clarified the meaning of Verifier and differentiated from Recipient.<a href="#appendix-B-7.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-B-7.3">
-          <p id="appendix-B-7.3.1">Added {:vspace} syntax to definition list entries.<a href="#appendix-B-7.3.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="appendix-B-8">-00<a href="#appendix-B-8" class="pilcrow">¶</a></p>
+<p id="appendix-B-8">-01<a href="#appendix-B-8" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B-9.1">
-          <p id="appendix-B-9.1.1">Initial draft.<a href="#appendix-B-9.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-9.1.1">Rewrote the Introduction to frame agents as an evolution of verified bot traffic.<a href="#appendix-B-9.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-9.2">
+          <p id="appendix-B-9.2.1">Clarified the meaning of Verifier and differentiated from Recipient.<a href="#appendix-B-9.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-9.3">
+          <p id="appendix-B-9.3.1">Added {:vspace} syntax to definition list entries.<a href="#appendix-B-9.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-B-10">-00<a href="#appendix-B-10" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-B-11.1">
+          <p id="appendix-B-11.1.1">Initial draft.<a href="#appendix-B-11.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
