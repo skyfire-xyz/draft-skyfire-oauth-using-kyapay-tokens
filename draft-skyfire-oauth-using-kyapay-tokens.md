@@ -412,6 +412,10 @@ A recipient:
 * MUST parse the field as a List {{RFC9651}}. A field that fails to parse fails as a whole, and a recipient MUST NOT attempt to recover individual members from it;
 * MUST reject the request if the field fails to parse, or if any member is not a Token whose value is a well-formed JWT. {{Section 4.2 of RFC9651}} permits either ignoring a field that fails to parse or treating the message as malformed; this document requires the latter; and
 * MUST accept List members of up to the length given in {{TokenSize}}.
+* MAY associate a PAY token with a KYA token per the "sub" Claim description in
+  {{Section 3.1 of I-D.skyfire-oauth-kyapay-token}}.
+  Specifically, it MUST treat them as referring to
+  the same initiator only when both the `iss` and the `sub` values are equal.
 
 Intermediaries and caches MUST treat `KYAPay-Token` as containing sensitive, request-specific credentials;
 it MUST NOT be cached in a way that would allow it to be replayed on a different request, and it MUST NOT be logged or forwarded to parties other than legitimate participants (see {{PrivCon}}).
@@ -1014,6 +1018,10 @@ Bhasker Allam also wrote the text on which {{RuntimeExposure}} is based.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Fix #23: Describe how to associate KYA and PAY tokens.
 
 -03
 
