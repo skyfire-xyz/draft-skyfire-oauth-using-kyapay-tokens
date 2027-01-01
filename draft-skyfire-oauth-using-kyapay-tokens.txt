@@ -5,10 +5,10 @@
 Web Authorization Protocol                                    A. Agarwal
 Internet-Draft                                      Skyfire Systems Inc.
 Intended status: Standards Track                             M. B. Jones
-Expires: 13 May 2027                              Self-Issued Consulting
+Expires: 5 July 2027                              Self-Issued Consulting
                                                                S. Thumma
                                                                   Akamai
-                                                         9 November 2026
+                                                          1 January 2027
 
 
                           Using KYAPay Tokens
@@ -69,11 +69,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 13 May 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -1759,16 +1759,16 @@ Table of Contents
    [I-D.skyfire-oauth-kyapay-token]
               Agarwal, A. and M. B. Jones, "KYAPay Token", Work in
               Progress, Internet-Draft, draft-skyfire-oauth-kyapay-
-              token-03, 2 November 2026,
+              token-04, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-skyfire-
-              oauth-kyapay-token-03>.
+              oauth-kyapay-token-04>.
 
    [I-D.skyfire-oauth-kyapay-token-exchange]
               Agarwal, A., Jones, M. B., Hingnikar, A., and J. Hickman,
               "KYAPay Token Exchange", Work in Progress, Internet-Draft,
-              draft-skyfire-oauth-kyapay-token-exchange-02, 2 November
+              draft-skyfire-oauth-kyapay-token-exchange-03, 15 November
               2026, <https://datatracker.ietf.org/doc/html/draft-
-              skyfire-oauth-kyapay-token-exchange-02>.
+              skyfire-oauth-kyapay-token-exchange-03>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1853,9 +1853,9 @@ Table of Contents
    [I-D.skyfire-oauth-id-verification]
               Agarwal, A., Jones, M. B., Ali, N., and Srinivasa,
               "Identity Verification Methods Values", Work in Progress,
-              Internet-Draft, draft-skyfire-oauth-id-verification-03, 2
+              Internet-Draft, draft-skyfire-oauth-id-verification-04, 15
               November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-skyfire-oauth-id-verification-03>.
+              draft-skyfire-oauth-id-verification-04>.
 
    [KYAPAY-ORG]
               Skyfire Systems Inc., "KYAPay: Verified Agent Identity and
