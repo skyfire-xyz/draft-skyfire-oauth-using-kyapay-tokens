@@ -666,6 +666,8 @@ A recipient can decline a request because it carries no KYAPay token, because th
 Not all actions carry the same risk; viewing a loyalty balance is far less sensitive than making a large payment, and a token attests only the assurance established when it was issued.
 
 Where the decline is returned to the agent in an HTTP response, that response is 403 (Forbidden), or 402 (Payment Required) where what is missing or insufficient is payment, and MAY include the `Accept-KYAPay-Token` field ({{AcceptField}}) stating what a request needs in order to succeed ({{DisclosingRequirements}}).
+Other HTTP response codes, such as 429 (Too Many Requests),
+MAY also be used, when applicable.
 Where the request is to an endpoint whose protocol specifies its own error responses, the recipient instead responds as that protocol specifies, and MAY include the `Accept-KYAPay-Token` field; for example, an OAuth 2.0 authorization server that declines a token exchange responds as specified in {{Section 2.2.2 of RFC8693}}.
 Over other interfaces ({{OtherInterfaces}}), how a decline is signaled is left to the binding for that interface.
 A recipient SHOULD NOT use 401 (Unauthorized) for these cases: that status requires a `WWW-Authenticate` challenge ({{Section 15.5.2 of RFC9110}}), and a KYAPay token is not an `Authorization` credential.
@@ -1003,6 +1005,7 @@ The authors thank the contributors to the KYAPay Token {{I-D.skyfire-oauth-kyapa
 
 We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Jean Diaconu,
 and
 David Senecal
@@ -1014,6 +1017,10 @@ Bhasker Allam also wrote the text on which {{RuntimeExposure}} is based.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Fix #28: Allow use of additional HTTP response codes, when applicable.
 
 -03
 
