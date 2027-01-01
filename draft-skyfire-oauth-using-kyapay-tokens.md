@@ -1629,6 +1629,7 @@ whose deployment and review experience informed the usage patterns and open issu
 
 We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Jean Diaconu,
 and
 David Senecal
@@ -1640,6 +1641,10 @@ Bhasker Allam also wrote the text on which {{RuntimeExposure}} is based.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Replaced pitch language with engineering language.
 
 -03
 
