@@ -141,8 +141,9 @@ of human principals.
 This document describes how security intermediaries -- bot managers, fraud managers,
 account-takeover (ATO) protection systems,
 and customer identity and access management (CIAM) systems --
-consume KYAPay tokens to answer a question that traditional bot detection cannot:
-"did a verified human authorize this agent?", rather than "is this a human?".
+consume KYAPay tokens to determine whether a trusted issuer asserts
+that an identified human principal authorized an agent,
+rather than only whether a request is automated.
 It specifies how KYAPay tokens are carried in HTTP requests,
 how they are validated (including in combination with request-signing layers such
 as HTTP Message Signatures),
@@ -171,7 +172,7 @@ and/or an HTTP header signature.
 However, its verification mechanisms are brittle: HTTP headers are easily forged,
 IP ranges change across cloud providers and shared egress infrastructure,
 and network metadata cannot establish which individual subscriber authorized a particular request.
-Worst yet, not all legitimate bots identify themselves through these methods,
+In addition, not all legitimate bots identify themselves through these methods,
 resulting in traffic being blocked by security intermediaries running a bot detection layer.
 Traditional bot identification can only approximately establish where automated traffic comes from,
 but not which principal it is acting for.
@@ -186,7 +187,7 @@ The relevant distinction is therefore not simply between human and automated tra
 * a human or organization acting through an authorized agent, and
 * unattended automation without verifiable authorization from an identified principal.
 
-Rather than relying on fragile network indicators to establish legitimacy,
+Rather than relying on network-derived indicators to establish legitimacy,
 an agent presenting a KYAPay token can provide cryptographically verifiable assertions about the
 agent and the principal it is authorized to represent.
 
@@ -202,7 +203,7 @@ running on the identified platform, to act on their behalf.
 A validated PAY token further asserts that a trusted issuer has authorized the agent
 to execute a payment within specified parameters.
 
-Crucially, identification is distinct from admission.
+Identification is distinct from admission.
 Recipients consume KYAPay tokens as authenticated context for site-configured policy engines,
 not as an automatic grant of access.
 A design goal of this specification is that recipients can reliably distinguish attributable,
@@ -329,10 +330,10 @@ This document defines the following terms:
 This section is informative.
 It records the assumptions that motivate the normative requirements in later sections.
 
-## Human Identity is Paramount
+## Human Principal Identity
 
-An underlying hypothesis of KYAPay is that commerce -- with or without payment --
-is conducted between humans and human organizations, not between machines.
+This document assumes that commerce -- with or without payment --
+is conducted on behalf of humans and human organizations, with agents acting for them.
 An agent is a tool through which a human or organization acts.
 Consequently, the identity that matters most is the human identity behind the request,
 and liability for a request must ultimately be assignable to a human party: the principal,
@@ -345,20 +346,15 @@ from agent action back to an accountable human -- can be established.
 
 Agents are useful in proportion to the breadth of the web they can act across.
 If a human must pre-configure access for an agent at each site before the agent can act,
-the result is indistinguishable from the workflow automation that already exists,
-and the principal loses the probabilistic discovery -- of new merchants, products, services,
-and alternatives -- that is one of the main reasons to use an agent at all.
+the agent can act only at sites configured in advance.
 The goal is therefore agentic access to the existing web, not a parallel,
 agent-only surface that must be set up in advance.
 This goal can only be met if security intermediaries admit legitimate human-via-agent requests
 without per-site setup when a valid token is present and the verified identity it carries meets the
 site's policy for the requested action ({{BotMgr}}).
 
-## Works with Today's Web at Zero Merchant Tech Lift
+## Deployment Without Changes to Target Applications
 
-Websites exist today, in the millions,
-and merchants and services already know how to sell through them, manage fraud, make offers,
-build brand loyalty, and test changes.
 A key property of a website (and, similarly,
 of a merchant-controlled MCP {{MCP}} server) is that the merchant controls its own interface
 and is not locked into an API schema that must be carefully versioned;
@@ -374,7 +370,7 @@ Where it does not,
 the token is conveyed by another binding ({{OtherInterfaces}})
 or the interaction does not use this header field.
 
-## One Source of Truth Across All Layers of Defense
+## Consistent Identity Across Intermediaries
 
 Bot managers, fraud managers, ATO protectors, and CIAM systems all operate at the application layer.
 Today, each makes its decision in isolation,
@@ -384,10 +380,8 @@ payment context, so that their decisions are more likely to be consistent than c
 
 ## Runtime Business Decisions
 
-A further goal is to give the Target the information it needs to make a business decision
-at request time:
-do I want to do business with this human, arriving via this agent, on this platform,
-for this action?
+A further goal is to give the Target the information it needs to apply policy at request time,
+per human principal, agent, agent platform, and action.
 Because the token carries verified, layered identity and (optionally) payment context,
 the Target and its intermediaries can decide at runtime whether to admit, price, personalize,
 step up, or decline.
@@ -407,9 +401,7 @@ so that the consumption requirements in {{SecInt}} are read against the correct 
 ## KYA is an Issuer-Signed Bearer Token Today {#Bearer}
 
 As currently deployed, a KYA (or KYA-PAY) token is an issuer-signed, short-lived bearer token.
-Its single most valuable operational property is that a Target has to do almost nothing
-to consume it:
-verify a JWT against the issuer's public key via JWKS,
+A Target consumes it by verifying a JWT against the issuer's public key via JWKS,
 exactly as it would verify any OpenID Connect {{OpenID.Core}} or OAuth {{RFC6749}} token.
 Any Target with a standard JWT library can participate, including those behind CDNs, API gateways,
 and serverless platforms.
@@ -445,13 +437,13 @@ this document describes the general case, in which a token is presented more tha
 It is useful to separate two questions a recipient may want answered:
 
 * *Who is behind this request?*
-  This is answered by the KYA token: a trusted,
-  neutral issuer that performs KYC/KYB attests to the identity of the human principal (`hid`),
+  This is answered by the KYA token:
+  a trusted issuer that performs KYC/KYB attests to the identity of the human principal (`hid`),
   agent platform (`apd`), and agent (`aid`),
   acting as a client-side trust anchor analogous to a Certificate Authority.
-  KYA is a set of verifiable *nouns* -- identity, verification status, authorization, payment --
-  and, being a JWT, it is transport-agnostic: the same token rides HTTP, WebSockets, gRPC metadata,
-  a message queue, or a stdio MCP channel,
+  KYA conveys identity, verification status, authorization, and payment, and, being a JWT,
+  it is transport-agnostic: the same token rides HTTP, WebSockets, gRPC metadata, a message queue,
+  or a stdio MCP channel,
   and a recipient that needs it for audit or dispute resolution can retain it
   and re-verify it later ({{Section 5.2 of I-D.skyfire-oauth-kyapay-token}}).
 
@@ -459,8 +451,7 @@ It is useful to separate two questions a recipient may want answered:
   This is proof of possession, which a bearer token does not provide.
   Establishing it requires the agent to sign the request itself;
   over HTTP, HTTP Message Signatures {{RFC9421}} are a mechanism for this.
-  A signature proves control of a key but says nothing about whose key it is -- it is a *verb*,
-  not an identity format.
+  A signature proves control of a key but says nothing about whose key it is.
 
 Because these are different layers,
 HTTP Message Signatures {{RFC9421}} and similar request-signing mechanisms are complementary to KYA,
@@ -932,7 +923,7 @@ to infer whether a request is automated and who operates it.
 
 ### Token is present and valid
 
-KYAPay tokens transform this detection model into a self-identification model.
+With KYAPay tokens, an agent identifies itself rather than being detected.
 By presenting a valid KYA token, an agent explicitly identifies itself as automated up front.
 The bot manager verifies the token --
 checking the cryptographic signature against the issuer's published keys, issuer trust,
@@ -958,9 +949,9 @@ unattributed automation.
 Per-entity rate and abuse limits ({{BadActor}}) continue to apply to admitted requests,
 and a site MAY still challenge, or require step-up ({{StepUp}}) for, sensitive actions.
 
-KYAPay tokens are well-suited to inline bot management for several reasons:
+The following considerations apply to inline bot management:
 
-* **Low Latency.**
+* **Latency.**
 Because the token is a self-contained, signed JWT,
 the bot manager performs standard JWT verification locally and needs no per-request callout
 to a third party.
@@ -980,7 +971,7 @@ as conclusive.
 Short lifetimes, audience binding, and proof-of-possession ({{TrustStack}}), not IP correlation,
 are the recommended controls against token misuse.
 
-* **Replay Resistance.**
+* **Replay Mitigation.**
 A bearer token captured within its validity window can be replayed;
 a bot manager bounds this with short lifetimes, audience binding, and TLS ({{SecCon}}).
 Where a token carries a proof-of-possession key ({{PoPPath}}),
@@ -1024,15 +1015,10 @@ The response has the same form, with a different problem type:
     {"type": "https://bot-manager.example/problems/invalid-token"}
 
 ### Token not present
-Organizations and individuals developing AI agents may be unaware of the requirement
-to identify their traffic using a Know Your Agent (KYA) token.
-Consequently,
-bot managers utilizing advanced detection methods may misclassify this agentic traffic as malicious
-and block it.
-To prevent a degraded user experience,
-which can lead to lost business opportunities for the host website,
-bot managers should issue a custom challenge response instead of an outright block.
-This proactive approach gently encourages developers to adopt and implement the KYA standard.
+An agent may not send a KYA token, for example because its developer is unaware of KYAPay,
+and a bot manager may then classify its traffic as unattributed automation.
+Instead of blocking such a request outright, a bot manager MAY respond as described in {{StepUp}},
+so that the agent can learn what a request needs in order to succeed.
 
 When a bot manager detects advanced automation that lacks a Know Your Agent (KYA) token
 or other standard forms of identification,
@@ -1040,10 +1026,6 @@ it responds in the same way,
 with the problem type `https://bot-manager.example/problems/missing-token`.
 After the agent acquires a valid KYA token and reissues the request,
 the transaction can complete successfully.
-
-This light challenge is designed to help with KYA standard adoption
-and improve agentic traffic acceptance with merchants and increase agent autonomy
-in successfully completing tasks on behalf of their user principal.
 
 ## Fraud Managers
 
@@ -1217,7 +1199,7 @@ as an anonymous bot by the fraud manager.
 
 The layered identity in a KYA token (`hid` for the principal, `apd` for the platform,
 `aid` for the agent instance) lets intermediaries choose the scope of a mitigation deliberately,
-rather than being forced into a single broad, "nuclear" block.
+rather than blocking all traffic from a platform.
 Because every request carries all three identities,
 a recipient can select the narrowest scope that is effective and escalate only as warranted:
 
@@ -1235,8 +1217,8 @@ a recipient can select the narrowest scope that is effective and escalate only a
 The same granularity supports responses short of blocking the requests, such as throttling,
 requiring step-up ({{StepUp}}), or lowering an assurance score,
 applied at whichever tier is appropriate.
-Choosing the tightest effective scope isolates threats while protecting the reputation
-of well-behaved platforms and avoiding collateral damage to legitimate human-via-agent requests;
+Choosing the narrowest effective scope limits the effect of a mitigation
+on legitimate human-via-agent requests;
 reserving platform-wide action for cases that genuinely warrant it keeps that option available
 without making it the default.
 
@@ -1342,16 +1324,14 @@ For agents, such prescription is neither possible nor desirable at this time, fo
   Standardizing a single creation mechanism now would bind KYAPay to choices
   that are not yet settled.
 
-* **The web already exists.**
+* **Existing websites.**
   In contrast to those emerging interfaces,
-  websites and merchant-controlled endpoints exist today at scale
-  and require no new integration effort from merchants ({{DesignPrinc}}).
-  A usable protocol must therefore work now, over the existing web,
-  which argues for standardizing the delivered token rather than the creation path.
+  websites and merchant-controlled endpoints are already deployed and need no new interfaces
+  to receive a token ({{DesignPrinc}}).
+  This argues for standardizing the delivered token rather than the creation path.
 
-KYAPay's position is that the token is the fixed point, and creation is allowed to vary.
-This is what lets a single token type serve individual and enterprise agents,
-shielded and unshielded designs, and today's web alongside tomorrow's agent protocols.
+This document therefore standardizes the token and leaves its creation to vary,
+so that one token type can serve agents built in these different ways.
 
 ## Guidance for KYAPay Token Issuers
 
