@@ -1097,6 +1097,8 @@ Where the decline is returned to the agent in an HTTP response, that response is
 or 402 (Payment Required) where what is missing or insufficient is payment,
 and MAY include the `Accept-KYAPay-Token` field ({{AcceptField}}) stating what a request needs
 in order to succeed ({{DisclosingRequirements}}).
+Other HTTP response codes, such as 429 (Too Many Requests),
+MAY also be used, when applicable.
 Where the request is to an endpoint whose protocol specifies its own error responses,
 the recipient instead responds as that protocol specifies,
 and MAY include the `Accept-KYAPay-Token` field;
@@ -1649,6 +1651,7 @@ whose deployment and review experience informed the usage patterns and open issu
 
 We would like to thank
 Bhasker Allam,
+Philippe Dellaert,
 Jean Diaconu,
 and
 David Senecal
@@ -1660,6 +1663,10 @@ Bhasker Allam also wrote the text on which {{RuntimeExposure}} is based.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Fix #28: Allow use of additional HTTP response codes, when applicable.
 
 -03
 
